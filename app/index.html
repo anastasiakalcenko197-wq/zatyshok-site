@@ -228,7 +228,7 @@ uk:{today:"Сьогодні",all:"Усі справи",done:"Зроблено",r
  appSec:"Застосунок",lang:"Мова",autostart:"Запускати разом з комп’ютером",
  dataSec:"Дані",exportB:"Зберегти копію",importB:"Відновити з копії",importOk:"Дані відновлено ✓",importErr:"Це не схоже на копію нотатника.",
  micWin:"Курсор у полі. Натисніть Win + H — увімкнеться голосове введення Windows. Або додайте ключ OpenAI в ⚙ для кращого розпізнавання.",
- micDenied:"Немає доступу до мікрофона.",listening:"Слухаю… натисніть 🎙 ще раз, щоб закінчити",
+ micDenied:"Немає доступу до мікрофона.",listening:"Слухаю… скажіть, наприклад: «завтра о 10 подзвонити мамі»",micNo:"Цей браузер не вміє розпізнавати голос. Спробуйте Chrome або Safari, або голосовий набір на клавіатурі телефона 🎙",voiceRemind:"Озвучувати нагадування",
  redoSetup:"Налаштувати все з ШІ ще раз",react:"Реакція — клікніть, щоб змінити",codeWord:"Кодове слово або смайлик",codeHelp:"Напишіть його в будь-якому чаті Claude перед справою — вона з’явиться тут. Нове слово діє в нових чатах.",rxSec:"Реакції на зроблене",rxNames:{cute:"Милі",sport:"Спорт",nature:"Природа",calm:"Спокійні",off:"Без реакцій"},askGPT:"Розібрати в ChatGPT",gptSent:"Відкрив ChatGPT з вашим запитом. Коли він відповість — натисніть «Копіювати» під відповіддю, а тут 📋.",pasteNone:"У буфері немає відповіді ChatGPT. Скопіюйте його відповідь і натисніть 📋 ще раз.",
  hintClaude:"У будь-якому чаті Claude напишіть {c} і справу — вона з’явиться тут. ＋ — додати вручну.",hintClaudeWait:"Claude ще не підключено. ⚙ → «Налаштувати все з ШІ ще раз».",hintGPT:"✦ — відкрити ChatGPT з вашим запитом, 📋 — вставити його відповідь.",
  connSec:"Як працює ШІ",connClaude:"Через мій чат Claude",connGPT:"Через мій чат ChatGPT",connAPI:"Свій API-ключ",connNone:"Без ШІ",morningT:"План на сьогодні",eveningT:"Що вдалося сьогодні",eveningTxt:"Сьогодні вдалося: {d} ✨ Решта спокійно почекає до завтра — і це нормально 🤍",noChange:"Нічого не змінено.",areasDefault:"Робота, Особисте, Здоров’я, Навчання, Інше"},
@@ -247,7 +247,7 @@ en:{today:"Today",all:"All tasks",done:"Done",reminders:"Reminders",openN:"open"
  appSec:"App",lang:"Language",autostart:"Start with the computer",
  dataSec:"Data",exportB:"Save backup",importB:"Restore backup",importOk:"Data restored ✓",importErr:"This doesn't look like a notes backup.",
  micWin:"The cursor is in the field. Press Win + H for Windows voice typing, or add an OpenAI key in ⚙ for better recognition.",
- micDenied:"No microphone access.",listening:"Listening… press 🎙 again to finish",
+ micDenied:"No microphone access.",listening:"Listening… say e.g. “call mum tomorrow at 10”",micNo:"This browser can’t recognise speech. Try Chrome or Safari, or your phone keyboard’s mic 🎙",voiceRemind:"Speak reminders aloud",
  redoSetup:"Run the AI setup again",react:"Reaction — click to change",codeWord:"Code word or emoji",codeHelp:"Type it before a task in any Claude chat and it lands here. A new word works in new chats.",rxSec:"Reactions to done tasks",rxNames:{cute:"Cute",sport:"Sport",nature:"Nature",calm:"Calm",off:"No reactions"},askGPT:"Work it out in ChatGPT",gptSent:"Opened ChatGPT with your request. When it answers, click “Copy” under the answer, then 📋 here.",pasteNone:"No ChatGPT answer in the clipboard. Copy its answer and press 📋 again.",
  hintClaude:"In any Claude chat type {c} and a task — it appears here. ＋ adds manually.",hintClaudeWait:"Claude isn’t connected yet. ⚙ → “Run the AI setup again”.",hintGPT:"✦ opens ChatGPT with your request, 📋 pastes its answer.",
  connSec:"How AI works",connClaude:"Via my Claude chat",connGPT:"Via my ChatGPT chat",connAPI:"My own API key",connNone:"No AI",morningT:"Today’s plan",eveningT:"What went well today",eveningTxt:"Done today: {d} ✨ The rest can calmly wait until tomorrow — and that’s okay 🤍",noChange:"Nothing changed.",areasDefault:"Work, Personal, Health, Learning, Other"}};
@@ -557,6 +557,12 @@ function addRitual(r){const T0=todayStr();(r.t[S.settings.lang]||r.t.uk).forEach
 function saveRitual(){const td=S.items.filter(i=>isToday(i));if(!td.length)return;S.settings.myRituals=S.settings.myRituals||[];
   S.settings.myRituals.push({e:"⭐",uk:LL("Мій ритуал ","My ritual ")+(S.settings.myRituals.length+1),en:"My ritual "+(S.settings.myRituals.length+1),t:{uk:td.map(i=>i.text),en:td.map(i=>i.text)}});save();render();praise("⭐ "+LL("Ритуал збережено","Ritual saved"))}
 let showRituals=false;
+function speak(txt){
+  try{const u=new SpeechSynthesisUtterance(txt);const vs=speechSynthesis.getVoices();const want=S.settings.lang==="en"?"en":"uk";
+    const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ru")&&want==="uk");
+    if(v){u.voice=v;u.lang=v.lang}else u.lang=want==="uk"?"uk-UA":"en-GB";u.rate=.98;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 function brief(){
   const td=S.items.filter(i=>isToday(i)&&!i.done);const en=energyToday();const name=S.settings.name?", "+S.settings.name:"";
   const h=new Date().getHours();const hi=h<12?LL("Доброго ранку","Good morning"):h<18?LL("Доброго дня","Good afternoon"):LL("Доброго вечора","Good evening");
@@ -566,9 +572,7 @@ function brief(){
     const take=en==="low"?td.slice(0,2):td.slice(0,4);txt+=take.map((x,k)=>(k+1)+". "+x.text).join(". ")+". ";
     if(en==="low")txt+=LL("Сьогодні м’який день — зробіть головне, решта почекає.","A gentle day — do the essentials, the rest can wait.");}
   const st=streak();if(st>1)txt+=" "+LL(`Ви тримаєте ритм уже ${st} дні.`,`You've kept going for ${st} days.`);
-  try{const u=new SpeechSynthesisUtterance(txt);const vs=speechSynthesis.getVoices();const want=S.settings.lang==="en"?"en":"uk";
-    const v=vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(want))||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith("ru")&&want==="uk");
-    if(v){u.voice=v;u.lang=v.lang}else u.lang=want==="uk"?"uk-UA":"en-GB";u.rate=.98;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  speak(txt);
   toast(LL("План дня","Day plan"),txt);
 }
 /* ---------- warm support (psychotherapist voice) ---------- */
@@ -745,6 +749,7 @@ function addPlain(){const v=say.value.trim();if(!v)return;
   const w=parseWhen(v);const date=pend&&pend.date||w.date,time=pend&&pend.time||w.time;
   const it={id:uid(),text:(w.date||w.time)?w.text:v,area:S.areas[S.areas.length-1],done:false,today:S.settings.expanded?"":todayStr(),createdAt:now(),by:"me"};
   if(date||time)setWhen(it,date,time);
+  if(time&&!IS_NL){try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
   S.items.push(it);say.value="";say.style.height="auto";pend=null;renderDateB();save();render();
   if(date&&date!==todayStr())praise("📅 "+fmtDay(it.today)+(time?" · "+time:"")+" — "+LL("заплановано","planned"));}
 function showReply(txt,bad){const r=$("reply");r.hidden=!txt;r.textContent=txt||"";r.className="reply"+(bad?" err":"");clearTimeout(showReply.t);if(txt&&!bad)showReply.t=setTimeout(()=>r.hidden=true,12000)}
@@ -837,8 +842,24 @@ function applyActions(j){
 }
 /* ---------- voice ---------- */
 let mr=null,chunks=[];
+let sr=null;
+function listenFree(SR){
+  const rec=new SR();sr=rec;let finalTxt="",got=false;
+  rec.lang=S.settings.lang==="en"?"en-US":"uk-UA";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  const base=say.value?say.value+" ":"";
+  rec.onresult=e=>{let tmp="";for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finalTxt+=r[0].transcript;else tmp+=r[0].transcript}
+    got=true;say.value=base+(finalTxt+tmp).trim();say.dispatchEvent(new Event("input"))};
+  rec.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){showReply(t("micDenied")+(IS_NL?" "+t("micWin"):""),true)}else if(e.error!=="no-speech"&&e.error!=="aborted"){say.focus();showReply(IS_NL?t("micWin"):t("micNo"),true)}};
+  rec.onend=()=>{sr=null;$("micB").classList.remove("rec");
+    if(!got||!say.value.trim()){if(!$("reply").textContent||$("reply").textContent===t("listening"))showReply("");return}
+    showReply("");if(aiReady())ask();else addPlain()};
+  try{rec.start();$("micB").classList.add("rec");showReply(t("listening"))}catch(e){sr=null;say.focus();showReply(IS_NL?t("micWin"):t("micNo"),true)}
+}
 $("micB").onclick=async()=>{
+  if(sr){try{sr.stop()}catch(e){}return}
   if(mr){mr.stop();return}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!S.settings.openaiKey&&SR)return listenFree(SR);
   if(!S.settings.openaiKey||!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){say.focus();showReply(t("micWin"));return}
   let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){say.focus();showReply(t("micDenied")+" "+t("micWin"),true);return}
   chunks=[];mr=new MediaRecorder(stream);
@@ -861,6 +882,9 @@ async function checkReminders(){
   const lead=(S.settings.remindLead||0)*60000;
   for(const it of S.items){if(it.done||!it.remindAt||it.notified)continue;if(new Date(it.remindAt).getTime()-lead<=Date.now()){it.notified=true;it.today=todayStr();ch=true;
     toast(t("remindTitle"),it.text);
+    if(S.settings.voiceRemind!==false)speak(t("remindTitle")+". "+it.text);
+    try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+    if(!IS_NL){try{if(window.Notification&&Notification.permission==="granted")new Notification("🔔 "+t("remindTitle"),{body:it.text,icon:"../icon.png"})}catch(e){}}
     if(IS_NL){try{await Neutralino.os.showNotification(t("remindTitle"),it.text)}catch(e){}try{await Neutralino.window.show()}catch(e){}}}}
   const st=S.settings,T0=todayStr(),hm=new Date().toTimeString().slice(0,5);
   if(st.morning&&hm>=st.morning&&st.lastMorning!==T0){st.lastMorning=T0;ch=true;const td=S.items.filter(i=>isToday(i)&&!i.done);
@@ -897,6 +921,7 @@ function openSettings(){
    <h3>${esc(t("appSec"))}</h3>
    <div class="seg"><button type="button" data-l="uk" aria-pressed="${st.lang==="uk"}">Українська</button><button type="button" data-l="en" aria-pressed="${st.lang==="en"}">English</button></div>
    ${IS_NL&&NL_OS==="Windows"?`<label class="switch"><input type="checkbox" id="au" ${st.autostart?"checked":""}> ${esc(t("autostart"))}</label>`:""}
+   <label class="switch"><input type="checkbox" id="vr" ${st.voiceRemind!==false?"checked":""}> 🔊 ${esc(t("voiceRemind"))}</label>
    <label class="switch"><input type="checkbox" id="pn" ${st.pin?"checked":""}> ${esc(t("pin"))}</label>
    <button class="btn" type="button" id="redo" style="margin:4px 0 10px">✦ ${esc(t("redoSetup"))}</button>
    <h3>${esc(t("dataSec"))}</h3>
@@ -917,6 +942,7 @@ function openSettings(){
   $("stU").onclick=()=>$("stF").click();if($("stR"))$("stR").onclick=()=>{st.sticker="";re()};
   $("stF").onchange=()=>{const f=$("stF").files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),z=180,sc=Math.min(z/img.width,z/img.height);c.width=c.height=z;c.getContext("2d").drawImage(img,(z-img.width*sc)/2,(z-img.height*sc)/2,img.width*sc,img.height*sc);st.sticker=c.toDataURL("image/png");re()};img.src=URL.createObjectURL(f)};
   $("ar").onchange=e=>{const a=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(a.length){S.areas=a;save();render()}};
+  $("vr").onchange=e=>{st.voiceRemind=e.target.checked;save();if(st.voiceRemind)speak(t("remindTitle")+". "+LL("Ось так звучатиме нагадування.","This is how a reminder sounds."))};
   if($("au"))$("au").onchange=async e=>{st.autostart=e.target.checked;save();await setAutostart(st.autostart)};
   $("pn").onchange=async e=>{st.pin=e.target.checked;save();renderHead();await applyWindow()};
   $("ex").onclick=async()=>{const data=JSON.stringify({app:"zatyshok",v:1,items:S.items,areas:S.areas},null,2);const nm="zatyshok-backup-"+todayStr()+".json";
