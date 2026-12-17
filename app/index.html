@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Затишок — тестова версія</title>
+<title>Затишок</title>
+<meta name="description" content="Спокійний список справ, який тебе підтримує: нагадування, голосове введення й теплі слова. Кожен налаштовує під себе.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Затишок"><meta property="og:locale" content="uk_UA"><meta property="og:title" content="Затишок"><meta property="og:description" content="Спокійний список справ, який тебе підтримує. Кожен налаштовує під себе."><meta property="og:url" content="https://anastasiakalcenko197-wq.github.io/zatyshok-site/app/"><meta property="og:image" content="https://anastasiakalcenko197-wq.github.io/zatyshok-site/share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Затишок: список справ на телефоні"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b1614"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png"><link rel="manifest" href="manifest.webmanifest">
 <style>#minB,#closeB,#wzMin{display:none!important} html,body{height:100%} @media(min-width:700px){body{max-width:560px;margin:0 auto!important;position:relative;box-shadow:0 0 0 1px #0004}}</style>
 <style>
@@ -1047,6 +1049,14 @@ function nextCal(){
     if(k==="g")openExt(googleUrl(it));else if(k==="own")toPhoneCal(it);
     nextCal()});
 }
+/* Telegram and Instagram open links in their own window, where data is separate and notifications don't work */
+function inAppNote(){
+  if(IS_NL||!/; wv\)|Instagram|FBA[NV]/.test(UA)||sessionStorage.inAppOk||S.settings.onboarded)return;
+  const d=document.createElement("div");d.className="cal";d.style.zIndex=40;
+  const u=location.host+location.pathname;
+  d.innerHTML=`<div class="box"><h2>${esc(ANDROID?LL("Відкрийте «Затишок» у Chrome","Open Zatyshok in Chrome"):LL("Відкрийте «Затишок» у Safari","Open Zatyshok in Safari"))}</h2><p>${esc(ANDROID?LL("Тут відкрилося вікно всередині іншого застосунку. У Chrome працюватимуть сповіщення, і «Затишок» можна додати на головний екран.","This window is inside another app. In Chrome notifications work and you can add Zatyshok to your home screen."):LL("Натисніть меню цього вікна і виберіть «Відкрити в Safari». Там працюватимуть сповіщення.","Use this window’s menu and choose “Open in Safari”. Notifications work there."))}</p>${ANDROID?`<a class="wide main" style="text-align:center;text-decoration:none" href="intent://${u}#Intent;scheme=https;package=com.android.chrome;end">${esc(LL("Відкрити в Chrome","Open in Chrome"))}</a>`:""}<button type="button" class="wide">${esc(LL("Продовжити тут","Continue here"))}</button></div>`;
+  d.querySelector("button").onclick=()=>{sessionStorage.inAppOk="1";d.remove()};$("app").append(d);
+}
 function remindersSet(list){list=list.filter(i=>i.remindAt);if(list.length){if(pushCan()&&pushKey&&!pushOn&&Notification.permission==="default")pushEnable();else askNotify();offerCal(list)}}
 async function checkReminders(){
   let ch=false;
@@ -1471,7 +1481,7 @@ async function singleInstance(){
     setInterval(async()=>{try{const z=await Neutralino.window.getSize();const dpr=window.devicePixelRatio||1;const k=S.settings.expanded?"e":"c";const w=Math.round(z.width/dpr),h=Math.round(z.height/dpr);const o=(S.settings.sizes||{})[k]||(S.settings.expanded?SIZE.expanded:SIZE.compact);if(lastW&&(Math.abs(w-o.width)>4||Math.abs(h-o.height)>4)){S.settings.sizes=S.settings.sizes||{};S.settings.sizes[k]={width:w,height:h};lastW=z.width;save()}}catch(e){}},2500);
     setInterval(async()=>{try{const p=await Neutralino.window.getPosition();const o=S.settings.pos||{};if(p&&(p.x!==o.x||p.y!==o.y)){S.settings.pos={x:p.x,y:p.y};save()}}catch(e){}},3000);
   }
-  pushStart();
+  inAppNote();pushStart();
   checkReminders();setInterval(checkReminders,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkReminders();else{if(dirty)saveNow();if(pushSub)pushSyncNow()}});setInterval(pollShared,1500);
   let day=todayStr();setInterval(()=>{if(todayStr()!==day){day=todayStr();if(carryOver())save();render()}},60000);
 })();
