@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Затишок — тестова версія</title>
-<meta name="theme-color" content="#1b1614"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
+<meta name="theme-color" content="#1b1614"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png"><link rel="manifest" href="manifest.webmanifest">
 <style>#minB,#closeB,#wzMin{display:none!important} html,body{height:100%} @media(min-width:700px){body{max-width:560px;margin:0 auto!important;position:relative;box-shadow:0 0 0 1px #0004}}</style>
 <style>
 @font-face{font-family:"Tenor Sans";src:url(fonts/tenor-sans-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -27,11 +27,12 @@
   --bg:#141010; --card:#1E1816; --field:#171211; --ink:#EAE0D0; --muted:#9B8D7D; --faint:#6F6259; --line:#352B27;
   --gold:#B49A6C; --gold-hi:#D1B47E; --wine:#7A2A3A; --wine-hi:#93354A; --olive:#8C8A5E; --olive-soft:rgba(140,138,94,.16); --danger:#E07B7B;
   --f-display:"Tenor Sans",Georgia,serif; --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fs:1; --fb:min(var(--fs),1.35);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--card);color:var(--ink);font:14px/1.5 var(--f-body);overflow:hidden;user-select:none;border:1px solid var(--line)}
+body{background:var(--card);color:var(--ink);font:calc(14px*var(--fs))/1.5 var(--f-body);overflow:hidden;user-select:none;border:1px solid var(--line)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:1px}
@@ -39,30 +40,31 @@ button{cursor:pointer}
 /* header */
 .head{display:flex;align-items:center;gap:10px;padding:12px 12px 10px 14px;border-bottom:1px solid var(--line)}
 #dragbar{flex:1;display:flex;align-items:center;gap:10px;min-width:0;cursor:default}
-.me{width:46px;height:46px;flex:none;border-radius:50%;background:var(--wine);display:grid;place-items:center;font-family:var(--f-display);color:var(--on-wine);font-size:22px;box-shadow:0 0 0 1.5px var(--gold);overflow:hidden;cursor:pointer;border:0;padding:0}
+.me{width:46px;height:46px;flex:none;border-radius:50%;background:var(--wine);display:grid;place-items:center;font-family:var(--f-display);color:var(--on-wine);font-size:calc(22px*var(--fs));box-shadow:0 0 0 1.5px var(--gold);overflow:hidden;cursor:pointer;border:0;padding:0}
 .me img{width:100%;height:100%;object-fit:cover}
 .me.sticker{background:none;box-shadow:none;border-radius:0;width:52px;height:52px}
 .me.sticker img{object-fit:contain}
 .titles{min-width:0;cursor:pointer}
-.titles b{display:block;font-family:var(--f-title,var(--f-display));font-weight:400;font-size:17px;letter-spacing:.1em;color:var(--gold);line-height:1.15;white-space:nowrap}
-.titles span{font-size:12px;color:var(--muted);white-space:nowrap}
+.titles b{display:block;font-family:var(--f-title,var(--f-display));font-weight:400;font-size:calc(17px*var(--fs));letter-spacing:.1em;color:var(--gold);line-height:1.15;white-space:nowrap}
+.titles span{font-size:calc(12px*var(--fs));color:var(--muted);white-space:nowrap}
 .tools{display:flex;gap:2px}
-.ic{border:0;background:transparent;color:var(--muted);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;padding:0}
+.ic{border:0;background:transparent;color:var(--muted);width:calc(26px*var(--fb));height:calc(26px*var(--fb));border-radius:7px;display:grid;place-items:center;font-size:calc(13px*var(--fs));padding:0}
+.ic[hidden]{display:none}
 .ic:hover{color:var(--gold);background:rgba(180,154,108,.1)}
 .ic[aria-pressed=true]{color:var(--gold)}
 /* list */
 .scroll{flex:1;overflow:auto;padding:4px 14px 10px}
 .scroll::-webkit-scrollbar{width:8px}.scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
-.sec{font-family:var(--f-display);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px;display:flex;justify-content:space-between}
+.sec{font-family:var(--f-display);font-size:calc(11.5px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px;display:flex;justify-content:space-between}
 .sec .n{color:var(--faint);font-family:var(--f-body);letter-spacing:0}
 .it{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
 .it:last-child{border-bottom:0}
-.ck{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--olive);background:transparent;margin-top:2px;padding:0;display:grid;place-items:center}
+.ck{width:calc(18px*var(--fb));height:calc(18px*var(--fb));border-radius:5px;border:1.5px solid var(--olive);background:transparent;margin-top:2px;padding:0;display:grid;place-items:center}
 .done .ck{background:var(--olive)}
 .done .ck::after{content:"";width:8px;height:4px;border-left:2px solid var(--card);border-bottom:2px solid var(--card);transform:rotate(-45deg) translate(1px,-1px)}
 .tx{min-width:0;overflow-wrap:anywhere;user-select:text}
 .done .tx .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--gold)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--faint);margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:calc(11.5px*var(--fs));color:var(--faint);margin-top:2px}
 .chip{background:var(--olive-soft);color:var(--olive);border-radius:5px;padding:0 6px;font-weight:700}
 .rem{color:var(--gold)}.rem.due{color:var(--gold-hi);font-weight:700}
 .ai{color:var(--gold)}
@@ -70,28 +72,29 @@ button{cursor:pointer}
 .it:hover .acts{opacity:1}
 .sun{color:var(--faint)}.sun.on{color:var(--gold-hi)}
 .edit{width:100%;border:1px solid var(--gold);background:var(--field);border-radius:6px;padding:2px 6px}
-.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.empty{color:var(--muted);font-size:calc(13px*var(--fs));padding:10px 0}
 /* assistant */
 .bar{border-top:1px solid var(--line);padding:10px 12px 12px}
-.reply{font-size:12.5px;color:var(--ink);background:rgba(180,154,108,.08);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;padding:6px 9px;margin-bottom:8px;white-space:pre-wrap}
+.reply{font-size:calc(12.5px*var(--fs));color:var(--ink);background:rgba(180,154,108,.08);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;padding:6px 9px;margin-bottom:8px;white-space:pre-wrap}
 .reply.err{border-color:var(--danger);color:var(--danger);background:rgba(224,123,123,.08)}
 .inrow{display:flex;gap:6px;align-items:flex-end;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:5px 5px 5px 10px}
 .inrow:focus-within{border-color:var(--gold)}
-#say{flex:1;overflow:hidden;border:0;background:transparent;resize:none;outline:none;max-height:110px;min-height:22px;padding:3px 0;line-height:1.45;user-select:text}
+#say{flex:1;overflow:hidden;border:0;background:transparent;resize:none;outline:none;max-height:calc(110px*var(--fs));min-height:calc(22px*var(--fs));padding:3px 0;line-height:1.45;user-select:text}
 #say::placeholder{color:var(--faint)}
-.go{border:0;border-radius:9px;width:32px;height:32px;display:grid;place-items:center;flex:none;padding:0;font-size:15px}
+.go{border:0;border-radius:9px;width:calc(32px*min(var(--fs),1.2));height:calc(32px*min(var(--fs),1.2));display:grid;place-items:center;flex:none;padding:0;font-size:calc(15px*var(--fs))}
 .go.add{background:transparent;color:var(--muted)}.go.add:hover{color:var(--gold)}
 .go.mic{background:transparent;color:var(--muted)}.go.mic.rec{color:#fff;background:var(--danger)}
 .go.ask{background:var(--wine);color:var(--on-wine);box-shadow:inset 0 0 0 1px var(--gold)}.go.ask:hover{background:var(--wine-hi)}
+.go[hidden]{display:none}
 .go:disabled{opacity:.5;cursor:default}
-.hint{font-size:11px;color:var(--faint);margin-top:6px}
+.hint{font-size:calc(11px*var(--fs));color:var(--faint);margin-top:6px}
 .hint a,.link{color:var(--gold);cursor:pointer;text-decoration:underline;text-underline-offset:2px;background:none;border:0;padding:0;font-size:inherit}
 /* settings */
 .set{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;z-index:5}
 .set[hidden]{display:none}
 .set .scroll{padding-top:10px}
-.set h3{font-family:var(--f-display);font-weight:400;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
-.f{display:grid;gap:4px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.set h3{font-family:var(--f-display);font-weight:400;font-size:calc(12px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
+.f{display:grid;gap:4px;font-size:calc(12px*var(--fs));color:var(--muted);margin-bottom:10px}
 .i{width:100%;border:1px solid var(--line);background:var(--field);border-radius:9px;padding:7px 9px;color:var(--ink);user-select:text}
 .seg{display:flex;gap:6px;margin-bottom:10px}
 .seg button{flex:1;border:1px solid var(--line);background:transparent;border-radius:9px;padding:7px;color:var(--muted)}
@@ -99,22 +102,23 @@ button{cursor:pointer}
 .btn{border:1px solid var(--line);background:var(--field);border-radius:9px;padding:6px 12px;color:var(--ink)}
 .btn:hover{border-color:var(--gold)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.note{font-size:11.5px;color:var(--faint)}
+.note{font-size:calc(11.5px*var(--fs));color:var(--faint)}
 .ok{color:#9FBF86}.bad{color:var(--danger)}
-.switch{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer}
+.switch{display:flex;align-items:center;gap:8px;font-size:calc(13px*var(--fs));margin-bottom:8px;cursor:pointer}
 .toast{position:absolute;left:12px;right:12px;top:70px;background:var(--wine);color:var(--on-wine);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;z-index:9;box-shadow:0 12px 30px -10px #000}
+.toast{white-space:pre-line;max-height:60%;overflow:auto}
 .toast[hidden]{display:none}
 .toast b{display:block;font-family:var(--f-display);letter-spacing:.08em;font-weight:400;color:var(--gold-hi)}
 .wiz{position:absolute;inset:0;background:var(--card);display:flex;flex-direction:column;z-index:8}
 .wiz[hidden]{display:none}
 .wiz .msgs{flex:1;overflow:auto;padding:14px 16px 8px;display:flex;flex-direction:column;gap:10px}
-.bub{max-width:92%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;user-select:text}
+.bub{max-width:92%;padding:9px 12px;border-radius:14px;font-size:calc(13.5px*var(--fs));line-height:1.5;white-space:pre-wrap;user-select:text}
 .bub.ai{background:var(--field);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
 .bub.mine{background:var(--wine);color:var(--on-wine);border-top-right-radius:4px;align-self:flex-end}
 .bub.ai b{color:var(--gold);font-weight:700}
 .ctl{padding:10px 14px 14px;border-top:1px solid var(--line);display:grid;gap:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.cp{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink)}
+.cp{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:calc(12.5px*var(--fs));color:var(--ink)}
 .cp:hover,.cp[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 .cp.main{background:var(--wine);border-color:var(--gold);color:var(--on-wine)}
 .sw{display:inline-flex;gap:2px;vertical-align:middle;margin-right:6px}.sw i{width:10px;height:14px;border-radius:3px;display:inline-block}
@@ -125,48 +129,74 @@ button{cursor:pointer}
 .prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;background:var(--gold);transition:width .3s}
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:6px}
 @keyframes sp{to{transform:rotate(360deg)}}
-body.f-hand .titles b{letter-spacing:.02em;font-size:22px;text-transform:none}
+body.f-hand .titles b{letter-spacing:.02em;font-size:calc(22px*var(--fs));text-transform:none}
 body.r-sharp .inrow,body.r-sharp .i,body.r-sharp .btn,body.r-sharp .reply{border-radius:4px}
-.rx{border:0;background:transparent;padding:0 2px;font-size:15px;line-height:1;cursor:pointer;border-radius:6px}
+.rx{border:0;background:transparent;padding:0 2px;font-size:calc(15px*var(--fs));line-height:1;cursor:pointer;border-radius:6px}
 .rx:hover{background:var(--olive-soft)}
 .pick{position:absolute;z-index:12;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:2px;width:228px;box-shadow:0 14px 30px -12px #000}
-.pick button{border:0;background:transparent;font-size:20px;width:34px;height:34px;border-radius:8px;padding:0}
+.pick button{border:0;background:transparent;font-size:calc(20px*var(--fs));width:34px;height:34px;border-radius:8px;padding:0}
 .pick button:hover{background:var(--olive-soft)}
-.burst{position:fixed;pointer-events:none;z-index:30;font-size:22px;will-change:transform,opacity}
-.praise{position:absolute;left:50%;transform:translateX(-50%);top:62px;background:var(--wine);color:var(--on-wine);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font-size:13px;z-index:25;white-space:nowrap;box-shadow:0 10px 24px -10px #000}
+.burst{position:fixed;pointer-events:none;z-index:30;font-size:calc(22px*var(--fs));will-change:transform,opacity}
+.praise{position:absolute;left:50%;transform:translateX(-50%);top:62px;background:var(--wine);color:var(--on-wine);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font-size:calc(13px*var(--fs));z-index:25;white-space:nowrap;box-shadow:0 10px 24px -10px #000}
 .praise[hidden]{display:none}
 .streak{color:var(--gold)}
 .mewrap{position:relative;flex:none}
-.sup{border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--field);border-radius:14px;padding:11px 12px;margin:8px 0;font-size:13px}
-.sup .h{font-family:var(--fT,serif);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;color:var(--gold);display:flex;justify-content:space-between}
-.sup .tt{font-weight:700;margin:6px 0 3px;font-size:14px}.sup .tx{color:var(--soft,var(--ink));opacity:.9}.sup .dir{margin-top:5px;font-weight:600}
-.sup .moods{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.sup .moods button,.sup .act{border:1px solid var(--line);background:transparent;border-radius:10px;padding:4px 9px;font-size:12.5px;color:var(--ink)}
+.sup{border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:var(--field);border-radius:14px;padding:11px 12px;margin:8px 0;font-size:calc(13px*var(--fs))}
+.sup .h{font-family:var(--fT,serif);letter-spacing:.14em;text-transform:uppercase;font-size:calc(10.5px*var(--fs));color:var(--gold);display:flex;justify-content:space-between}
+.sup .tt{font-weight:700;margin:6px 0 3px;font-size:calc(14px*var(--fs))}.sup .tx{color:var(--soft,var(--ink));opacity:.9}.sup .dir{margin-top:5px;font-weight:600}
+.sup .moods{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.sup .moods button,.sup .act{border:1px solid var(--line);background:transparent;border-radius:10px;padding:4px 9px;font-size:calc(12.5px*var(--fs));color:var(--ink)}
 .sup .moods button:hover,.sup .act:hover{border-color:var(--gold);color:var(--gold)}.sup .act{margin-top:7px}
-.sup .x{background:none;border:0;color:var(--faint);font-size:12px}
+.sup .x{background:none;border:0;color:var(--faint);font-size:calc(12px*var(--fs))}
 .breath{display:grid;place-items:center;gap:10px;padding:10px 0}.breath .c{width:120px;height:120px;border-radius:50%;background:var(--olive);opacity:.7;transform:scale(.45);transition:transform 4s ease-in-out}
 .breath .c.in{transform:scale(1)}.breath .c.out{transition-duration:6s}
-.day{color:var(--gold);font-size:11.5px}
-#dateB.set{border-color:var(--gold);color:var(--gold);font-size:11px;width:auto;padding:0 8px;white-space:nowrap}
+.day{color:var(--gold);font-size:calc(11.5px*var(--fs))}
+#dateB.set{border-color:var(--gold);color:var(--gold);font-size:calc(11px*var(--fs));width:auto;padding:0 8px;white-space:nowrap}
 .whenp{position:absolute;left:10px;right:10px;bottom:74px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:30}
 .whenp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.whenp .chips button{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:4px 9px;font-size:12.5px}
+.whenp .chips button{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:4px 9px;font-size:calc(12.5px*var(--fs))}
 .whenp .chips button[aria-pressed=true],.whenp .chips button:hover{border-color:var(--gold);color:var(--gold)}
-.whenp input{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 7px;font:inherit;font-size:12.5px}
+.whenp input{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:4px 7px;font:inherit;font-size:calc(12.5px*var(--fs))}
 .whenp input::-webkit-calendar-picker-indicator{filter:invert(.6)}
 .whenp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.whenp .ttl{font-size:12px;color:var(--faint);margin-bottom:6px}
-.wd{font-size:11px;color:var(--faint);margin-left:4px}
-.mood{position:absolute;right:-4px;bottom:-4px;font-size:16px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none}
+body.big .titles b{font-size:calc(17px*var(--fb));letter-spacing:.04em}
+body.big .titles span{font-size:calc(12px*var(--fb));white-space:normal;display:block;line-height:1.25}
+body.big .praise{white-space:normal;width:max-content;max-width:calc(100% - 24px);text-align:center}
+body.big .it{grid-template-columns:auto 1fr}body.big .acts{grid-column:2;justify-content:flex-end;opacity:.8}
+.whenp{overflow:auto}
+.btn.gold{background:var(--wine);color:var(--on-wine);border-color:var(--gold);font-weight:700;padding:10px 14px}
+body.big .inrow{flex-wrap:wrap;justify-content:flex-end;padding:8px}body.big #say{flex:1 0 100%}
+body.big .hint{font-size:calc(11px*var(--fb))}body.big .hint,body.big .note,body.big .meta{color:var(--muted)}
+body.big .mood{font-size:calc(16px*var(--fb))}
+input[type=checkbox]{width:calc(16px*var(--fb));height:calc(16px*var(--fb));flex:none}
+.sz{position:absolute;right:10px;top:66px;z-index:31;background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:12px;box-shadow:0 14px 30px -12px #000;width:min(290px,calc(100% - 20px))}
+.sz[hidden],.cal[hidden]{display:none}
+.szr{display:flex;align-items:center;gap:10px}
+.szr button{flex:1;min-height:48px;border:1px solid var(--line);background:var(--field);border-radius:12px;color:var(--ink);font-weight:700}
+.szr button:disabled{opacity:.35}
+.szr .m{font-size:17px}.szr .p{font-size:26px}.szr output{min-width:58px;text-align:center;font-size:16px;color:var(--gold)}
+.cal{position:absolute;inset:0;z-index:32;background:rgba(0,0,0,.55);display:flex;align-items:flex-end}
+.cal .box{width:100%;max-height:92%;overflow:auto;background:var(--card);border-top:1px solid var(--gold);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.cal h2{font-family:var(--f-body);font-size:calc(18px*var(--fs));line-height:1.3;margin:0 0 8px;font-weight:700}
+.cal p{margin:0 0 12px;font-size:calc(14px*var(--fs));color:var(--muted)}
+.cal .what{color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cal .what b{color:var(--gold)}
+.cal .wide{display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;padding:10px;font-size:calc(15px*var(--fs))}
+.cal .wide.main{background:var(--wine);color:var(--on-wine);border-color:var(--gold);font-weight:700}
+.cal .never{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:calc(13px*var(--fs));color:var(--muted)}
+.tocal{border:0;background:none;padding:0;color:var(--gold);text-decoration:underline;text-underline-offset:2px;font-size:inherit}
+.whenp .ttl{font-size:calc(12px*var(--fs));color:var(--faint);margin-bottom:6px}
+.wd{font-size:calc(11px*var(--fs));color:var(--faint);margin-left:4px}
+.mood{position:absolute;right:-4px;bottom:-4px;font-size:calc(16px*var(--fs));line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));pointer-events:none}
 .me.hop{animation:hop .6s ease}
 @keyframes hop{0%{transform:scale(1)}30%{transform:scale(1.15) rotate(-6deg)}60%{transform:scale(.95) rotate(4deg)}100%{transform:scale(1)}}
-.card{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:9px 11px;margin:8px 0;font-size:13px}
+.card{border:1px solid var(--line);background:var(--field);border-radius:12px;padding:9px 11px;margin:8px 0;font-size:calc(13px*var(--fs))}
 .card .row{gap:6px;margin-top:6px}
-.en button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:4px 10px;font-size:13px;color:var(--ink)}
+.en button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:4px 10px;font-size:calc(13px*var(--fs));color:var(--ink)}
 .en button[aria-pressed=true],.en button:hover{border-color:var(--gold);color:var(--gold)}
 .carried{color:var(--faint);font-style:italic}
 .dim{opacity:.55}
 .awards{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-.aw{border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:12px;display:inline-flex;gap:5px;align-items:center}
+.aw{border:1px solid var(--line);border-radius:10px;padding:3px 8px;font-size:calc(12px*var(--fs));display:inline-flex;gap:5px;align-items:center}
 .aw.no{opacity:.35;filter:grayscale(1)}
 .rit{display:grid;gap:6px}.rit button{text-align:left;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:7px 10px;color:var(--ink)}
 .rit button:hover{border-color:var(--gold)}
@@ -181,6 +211,7 @@ body.r-sharp .inrow,body.r-sharp .i,body.r-sharp .btn,body.r-sharp .reply{border
     </div>
     <div class="tools">
       <button class="ic" id="briefB" type="button">🔊</button>
+      <button class="ic" id="sizeB" type="button" style="font-weight:700">Aa</button>
       <button class="ic" id="pinB" type="button"></button>
       <button class="ic" id="setB" type="button">⚙</button>
       <button class="ic" id="minB" type="button">—</button>
@@ -203,6 +234,8 @@ body.r-sharp .inrow,body.r-sharp .i,body.r-sharp .btn,body.r-sharp .reply{border
   <div class="whenp" id="whenP" hidden></div>
   <div class="toast" id="toast" hidden></div>
   <div class="praise" id="praise" hidden></div>
+  <div class="sz" id="sizeP" hidden></div>
+  <div class="cal" id="calP" role="dialog" aria-modal="true" hidden></div>
   <div class="set" id="set" hidden></div>
   <div class="wiz" id="wiz" hidden></div>
 </div>
@@ -261,6 +294,7 @@ const THEMES={
  ocean:{name:{uk:"Океан",en:"Ocean"},bg:"#0E1620",card:"#121D29",field:"#0F1822",ink:"#E4EDF5",muted:"#8FA3B5",faint:"#5F7487",line:"#22334A",gold:"#6FC3D1",goldHi:"#92D6E0",wine:"#25507A",wineHi:"#2E6194",olive:"#7FB7A4"}};
 const FONTS={elegant:'"Tenor Sans",Georgia,serif',modern:'"Nunito","Segoe UI",sans-serif',hand:'"Marck Script","Segoe Script",cursive'};
 function applyTheme(){
+  applySize();
   const th=Object.assign({},THEMES.oldmoney,THEMES[S.settings.themeId]||{},S.settings.themeId==="custom"?S.settings.customTheme||{}:{});
   const r=document.documentElement.style;
   [["bg","--bg"],["card","--card"],["field","--field"],["ink","--ink"],["muted","--muted"],["faint","--faint"],["line","--line"],["gold","--gold"],["goldHi","--gold-hi"],["wine","--wine"],["wineHi","--wine-hi"],["olive","--olive"]].forEach(([k,v])=>{if(th[k])r.setProperty(v,th[k])});
@@ -271,6 +305,17 @@ function applyTheme(){
   document.body.classList.toggle("r-sharp",S.settings.corners==="sharp");
   document.body.classList.toggle("f-hand",S.settings.font==="hand");
   if(S.settings.font==="hand")r.setProperty("--title-size","22px");
+}
+/* ---------- text size ---------- */
+const SIZES=[.85,1,1.15,1.3,1.5,1.75,2];
+const fontScale=()=>{const v=+S.settings.fontScale;return SIZES.includes(v)?v:1};
+function applySize(){const f=fontScale();document.documentElement.style.setProperty("--fs",f);document.body.classList.toggle("big",f>=1.3)}
+function stepSize(d){const k=SIZES.indexOf(fontScale())+d;if(k<0||k>=SIZES.length)return;S.settings.fontScale=SIZES[k];save();applySize();say.dispatchEvent(new Event("input"))}
+function sizeRow(box){
+  const draw=()=>{const k=SIZES.indexOf(fontScale());
+    box.innerHTML=`<div class="szr"><button type="button" class="m" aria-label="${esc(LL("Зменшити шрифт","Smaller text"))}" ${k===0?"disabled":""}>A−</button><output>${Math.round(fontScale()*100)}%</output><button type="button" class="p" aria-label="${esc(LL("Збільшити шрифт","Larger text"))}" ${k===SIZES.length-1?"disabled":""}>A+</button></div>`;
+    box.querySelector(".m").onclick=()=>{stepSize(-1);draw()};box.querySelector(".p").onclick=()=>{stepSize(1);draw()}};
+  draw();
 }
 function lum(hex){const m=/^#?([0-9a-f]{6})$/i.exec(hex||"");if(!m)return 0;const n=parseInt(m[1],16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255}
 /* ---------- state ---------- */
@@ -318,7 +363,7 @@ function merge3(base,local,ext){
   if(J(ext.areas)!==J(base?.areas)&&J(local.areas)===J(base?.areas))m.areas=ext.areas;
   m.rev=Math.max(local.rev||0,ext.rev||0);return m;
 }
-async function saveNow(){clearTimeout(saveT);
+async function saveNow(){clearTimeout(saveT);pushSync();
   if(IS_NL){const cur=await readShared();if(cur&&cur!==lastText){try{const ext=JSON.parse(cur);if(ext&&ext.items){S=merge3(baseObj,S,ext);migrate()}}catch(e){}}}
   const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}
   if(IS_NL){const p=await getDataPath();if(p){try{await Neutralino.filesystem.writeFile(p,j);lastText=j;baseObj=JSON.parse(j)}catch(e){}}try{await Neutralino.storage.setData("zatyshok",j)}catch(e){}}
@@ -500,7 +545,7 @@ function openWhen(target,anchorItem){
    <div class="chips">${days}<button type="button" data-d="${nw}" aria-pressed="${cur.date===nw}">${esc(LL("Наст. тиждень","Next week"))}</button></div>
    <div class="row"><input type="date" id="wDate" value="${cur.date||""}"><input type="time" id="wTime" value="${cur.time||""}">
    <button class="btn" type="button" id="wOk">${esc(LL("Готово","Done"))}</button><button class="btn ghost" type="button" id="wNo">${esc(LL("Без дати","No date"))}</button></div>`;
-  P.hidden=false;
+  P.hidden=false;{const b=document.querySelector(".bar").offsetHeight+6;P.style.bottom=b+"px";P.style.maxHeight=`calc(100% - ${b+8}px)`}
   P.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{$("wDate").value=b.dataset.d;P.querySelectorAll("[data-d]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("wOk").onclick=()=>applyWhen($("wDate").value||null,$("wTime").value||null);
   $("wNo").onclick=()=>applyWhen(null,null);
@@ -508,7 +553,7 @@ function openWhen(target,anchorItem){
 function applyWhen(date,time){
   const P=$("whenP");P.hidden=true;
   if(whenFor==="new"){pend=(date||time)?{date:date||null,time:time||null}:null;renderDateB();say.focus();return}
-  const it=S.items.find(i=>i.id===whenFor);if(!it)return;setWhen(it,date,time);save();render();
+  const it=S.items.find(i=>i.id===whenFor);if(!it)return;setWhen(it,date,time);save();render();if(time)remindersSet([it]);
   if(date||time)praise("📅 "+fmtDay(it.today)+(time?" · "+time:""));
 }
 function renderDateB(){const b=$("dateB");if(!b)return;if(pend){b.classList.add("set");b.textContent="📅 "+(pend.date?fmtDay(pend.date):"")+(pend.time?" "+pend.time:"")}else{b.classList.remove("set");b.textContent="📅"}}
@@ -642,7 +687,7 @@ function renderHead(){
   const open=S.items.filter(i=>!i.done).length,dn=S.items.filter(i=>i.done).length;
   $("ttl").textContent=(st.font==="hand"?(st.expanded?t("all"):t("today")):(st.expanded?t("all"):t("today")).toUpperCase())+(st.expanded?"  ▴":"  ▾");
   $("sub").textContent=st.expanded?`${t("openN")}: ${open} · ${t("doneN")}: ${dn}`:new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"})+(()=>{const T0=todayStr();const n=S.items.filter(i=>i.done&&(i.doneAt||"").slice(0,10)===T0).length;return n?` · ✓ ${n}`:""})();
-  $("pinB").textContent="📌";$("pinB").setAttribute("aria-pressed",String(!!st.pin));$("pinB").title=t("pin");
+  $("pinB").textContent="📌";$("pinB").setAttribute("aria-pressed",String(!!st.pin));$("pinB").title=t("pin");$("pinB").hidden=!IS_NL;$("sizeB").title=LL("Розмір шрифту","Text size");
   $("setB").title=t("settings");$("briefB").title=LL("Прослухати план дня","Listen to the day plan");$("minB").title=t("minimize");$("closeB").title=t("close");
   $("say").placeholder=t("sayPh");$("addB").title=t("add");$("micB").title=t("mic");$("askB").title=t("ask");
   const M=mode();$("askB").hidden=M==="claude"||M==="none";$("askB").disabled=M==="api"&&!apiReady();
@@ -656,7 +701,7 @@ function row(it){
   return `<div class="it ${it.done?"done":""}" data-id="${it.id}">
    <button class="ck" type="button" data-a="ck" aria-label="✓"></button>
    <div class="tx" title="${esc(t("edit"))}"><div class="t" data-a="ed">${esc(it.text)}</div>
-    <div class="meta">${S.settings.expanded&&it.area?`<span class="chip">${esc(it.area)}</span>`:""}${!it.done&&it.today&&it.today>todayStr()&&!it.remindAt?`<span class="day">📅 ${esc(fmtDay(it.today))}</span>`:""}${it.remindAt&&!it.done?`<span class="rem ${due?"due":""}">🔔 ${esc(fmtRem(it.remindAt))}</span>`:""}${it.by==="ai"?`<span class="ai">✦ ${esc(t("fromAI"))}</span>`:""}${it.carried===todayStr()&&!it.done?`<span class="carried">${esc(LL("перенесено з турботою 🤍","carried over with care 🤍"))}</span>`:""}</div></div>
+    <div class="meta">${S.settings.expanded&&it.area?`<span class="chip">${esc(it.area)}</span>`:""}${!it.done&&it.today&&it.today>todayStr()&&!it.remindAt?`<span class="day">📅 ${esc(fmtDay(it.today))}</span>`:""}${it.remindAt&&!it.done?`<span class="rem ${due?"due":""}">🔔 ${esc(fmtRem(it.remindAt))}</span>${due?"":it.cal===it.remindAt?`<span>📅 ${esc(LL("передано в календар","sent to calendar"))}</span>`:`<button class="tocal" type="button" data-a="cal">${esc(LL("у календар","to calendar"))}</button>`}`:""}${it.by==="ai"?`<span class="ai">✦ ${esc(t("fromAI"))}</span>`:""}${it.carried===todayStr()&&!it.done?`<span class="carried">${esc(LL("перенесено з турботою 🤍","carried over with care 🤍"))}</span>`:""}</div></div>
    <div class="acts">${it.done&&S.settings.reactions!=="off"?`<button class="rx" type="button" data-a="rx" title="${esc(t("react"))}">${esc(it.reaction||"＋")}</button>`:""}${it.done?"":`<button class="ic" type="button" data-a="when" title="${esc(LL("Дата і час","Date & time"))}">📅</button>`}${it.done?"":`<button class="ic sun ${isToday(it)?"on":""}" type="button" data-a="sun" title="${esc(isToday(it)?t("sunOn"):t("sunOff"))}">☀</button>`}<button class="ic" type="button" data-a="del" title="${esc(t("del"))}">✕</button></div></div>`;
 }
 function render(){
@@ -667,6 +712,7 @@ function render(){
   const enCard=`<div class="card"><div>${esc(LL("Як твоя енергія сьогодні?","How’s your energy today?"))}</div><div class="row en">${Object.entries(ENERGY).map(([k,v])=>`<button type="button" data-en="${k}" aria-pressed="${en===k}">${v.e} ${esc(LL(v.uk,v.en))}</button>`).join("")}</div></div>`;
   if(!st.expanded){
     const open=td.filter(i=>!i.done);
+    h+=pushCard();
     if(!en)h+=enCard;
     h+=supCard();
     if(en==="low"&&open.length>2){
@@ -711,6 +757,8 @@ $("list").addEventListener("click",e=>{
   const ac=e.target.closest("[data-act]");if(ac){const k=ac.dataset.act;
     if(k.startsWith("mood:")){const m=k.slice(5);S.settings.mood=m?{date:todayStr(),m}:null;supUI=null;save();render();if(m)praise(MOODS[m][0]+" "+LL("Дякую, що поділились","Thank you for sharing"));return}
     if(k.startsWith("sup:")){supAct(k.slice(4));return}
+    if(k==="pushon"){ac.disabled=true;pushEnable();return}
+    if(k==="pushhide"){S.settings.pushHide=todayStr();save();render();return}
     if(k==="suphide"){S.settings.supHidden=todayStr();supUI=null;save();render();return}
     if(k==="supshow"){S.settings.supHidden=null;save();render();return}
     if(k==="supclose"){supUI=null;clearTimeout(breathT);render();return}
@@ -726,6 +774,7 @@ $("list").addEventListener("click",e=>{
   if(a==="ck"){it.done=!it.done;it.doneAt=it.done?now():null;if(it.done){save();render();const el=document.querySelector(`[data-id="${it.id}"] .ck`);onCompleted(it,el);save();render();return}}
   else if(a==="rx"){e.stopPropagation();openPicker(b,it);return}
   else if(a==="when"){e.stopPropagation();openWhen(it.id);return}
+  else if(a==="cal"){offerCal([it],true);return}
   else if(a==="sun"){it.today=isToday(it)?"":todayStr();}
   else if(a==="del"){S.items=S.items.filter(i=>i!==it);}
   else return;
@@ -736,22 +785,24 @@ $("list").addEventListener("dblclick",e=>{const b=e.target.closest('[data-a="ed"
 const toggleExpand=async()=>{S.settings.expanded=!S.settings.expanded;save();render();await applyWindow()};
 $("me").onclick=toggleExpand;$("titles").onclick=toggleExpand;
 $("briefB").onclick=brief;
+$("sizeB").onclick=()=>{const P=$("sizeP");if(P.hidden)sizeRow(P);P.hidden=!P.hidden};
+document.addEventListener("pointerdown",e=>{const P=$("sizeP");if(!P.hidden&&!P.contains(e.target)&&e.target.id!=="sizeB")P.hidden=true});
 $("pinB").onclick=async()=>{S.settings.pin=!S.settings.pin;save();renderHead();await applyWindow()};
 $("minB").onclick=()=>{if(IS_NL)Neutralino.window.minimize()};
 $("closeB").onclick=async()=>{await saveNow();await releaseLock();if(IS_NL)Neutralino.app.exit();else window.close()};
 $("setB").onclick=()=>openSettings();
 /* ---------- input ---------- */
 const say=$("say");
-say.addEventListener("input",()=>{say.style.height="auto";say.style.height=Math.min(110,say.scrollHeight)+"px"});
+say.addEventListener("input",()=>{say.style.height="auto";say.style.height=Math.min(110*fontScale(),say.scrollHeight)+"px"});
 say.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();mode()==="api"&&apiReady()?ask():addPlain()}});
 $("addB").onclick=addPlain;$("dateB").onclick=()=>{const P=$("whenP");if(!P.hidden&&whenFor==="new"){P.hidden=true;return}openWhen("new")};$("askB").onclick=()=>mode()==="chatgpt"?askGPT():ask();$("pasteB").onclick=pasteGPT;
 function addPlain(){const v=say.value.trim();if(!v)return;
   const w=parseWhen(v);const date=pend&&pend.date||w.date,time=pend&&pend.time||w.time;
   const it={id:uid(),text:(w.date||w.time)?w.text:v,area:S.areas[S.areas.length-1],done:false,today:S.settings.expanded?"":todayStr(),createdAt:now(),by:"me"};
   if(date||time)setWhen(it,date,time);
-  if(time&&!IS_NL){try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
   S.items.push(it);say.value="";say.style.height="auto";pend=null;renderDateB();save();render();
-  if(date&&date!==todayStr())praise("📅 "+fmtDay(it.today)+(time?" · "+time:"")+" — "+LL("заплановано","planned"));}
+  if(date&&date!==todayStr())praise("📅 "+fmtDay(it.today)+(time?" · "+time:"")+" — "+LL("заплановано","planned"));
+  remindersSet([it]);}
 function showReply(txt,bad){const r=$("reply");r.hidden=!txt;r.textContent=txt||"";r.className="reply"+(bad?" err":"");clearTimeout(showReply.t);if(txt&&!bad)showReply.t=setTimeout(()=>r.hidden=true,12000)}
 /* ---------- AI ---------- */
 async function llm(system,user,max=900,images=[],json=true){
@@ -821,6 +872,7 @@ async function pasteGPT(){
 async function openExt(u){if(IS_NL){try{await Neutralino.os.open(u);return}catch(e){}}window.open(u,"_blank")}
 async function copyText(x){try{if(IS_NL)await Neutralino.clipboard.writeText(x);else await navigator.clipboard.writeText(x);return true}catch(e){return false}}
 function applyActions(j){
+    const was=new Map(S.items.map(i=>[i.id,i.remindAt]));
     let n=0;const T0=todayStr();
     for(const a of j.actions||[]){
       const it=a.id&&S.items.find(i=>i.id===a.id);
@@ -838,6 +890,7 @@ function applyActions(j){
       else if(a.type==="today"&&it){it.today=a.value===false?"":T0;n++}
       else if(a.type==="remind"&&it){it.remindAt=rem(a.remind_at);it.notified=false;if(it.remindAt){const r=new Date(it.remindAt);it.today=ymdOf(r)}n++}
     }
+    remindersSet(S.items.filter(i=>i.remindAt&&was.get(i.id)!==i.remindAt));
     return n;
 }
 /* ---------- voice ---------- */
@@ -875,17 +928,138 @@ $("micB").onclick=async()=>{
   mr.start();$("micB").classList.add("rec");showReply(t("listening"));
 };
 /* ---------- reminders ---------- */
-function toast(title,text){const el=$("toast");el.innerHTML=`<b>🔔 ${esc(title)}</b>${esc(text)}`;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,15000)}
+function toast(title,text,stay){const el=$("toast");el.innerHTML=`<b>🔔 ${esc(title)}</b>${esc(text)}`;el.hidden=false;clearTimeout(toast.t);if(!stay)toast.t=setTimeout(()=>el.hidden=true,15000)}
 $("toast").onclick=()=>$("toast").hidden=true;
+/* Phones only allow sound after a tap, so the first tap unlocks the chime and the voice. */
+let AC=null,swReg=null;
+function unlockSound(){
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=="running")AC.resume()}catch(e){}
+  if(!unlockSound.v){unlockSound.v=true;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+}
+["pointerup","keydown"].forEach(k=>document.addEventListener(k,unlockSound,{passive:true}));
+function chime(){
+  try{if(!AC||AC.state!=="running")return false;const t0=AC.currentTime+.05;
+    [0,.28,.56,1.3,1.58,1.86].forEach((d,k)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=[659,784,988][k%3];
+      g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.45,t0+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+d+.6);o.connect(g).connect(AC.destination);o.start(t0+d);o.stop(t0+d+.65)});
+    return true}catch(e){return false}
+}
+if(!IS_NL&&"serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{swReg=r}).catch(()=>{})}
+async function askNotify(){try{if(!IS_NL&&window.Notification&&Notification.permission==="default")return await Notification.requestPermission()}catch(e){}return window.Notification?Notification.permission:"none"}
+async function sysNotify(title,body,tag){
+  if(IS_NL){try{await Neutralino.os.showNotification(title,body)}catch(e){}return}
+  if(!window.Notification||Notification.permission!=="granted")return;
+  const o={body,icon:"../icon.png",tag,renotify:true,requireInteraction:true,vibrate:[300,150,300]};
+  /* Android and iPhone accept notifications only through the service worker */
+  try{const r=swReg||await navigator.serviceWorker.getRegistration();if(r&&r.active){await r.showNotification("🔔 "+title,o);return}}catch(e){}
+  try{new Notification("🔔 "+title,o)}catch(e){}
+}
+/* ---------- push: rings when Zatyshok is closed ----------
+   The server gets only the phone's push address and the times. Task texts stay on the phone (IndexedDB), where sw.js reads them. */
+const PUSH_URL="https://push.anastasiiamindbody.com";
+let pushKey=null,pushSub=null,pushOn=false,pushT=null,pushSent="";
+const pushCan=()=>!IS_NL&&"serviceWorker" in navigator&&"PushManager" in window&&!!window.Notification;
+function remDb(){return new Promise((ok,no)=>{const r=indexedDB.open("zatyshok-rem",1);r.onupgradeneeded=()=>r.result.createObjectStore("rem",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+const remAt=it=>new Date(it.remindAt).getTime()-(S.settings.remindLead||0)*60000;
+async function remStore(extra){
+  const db=await remDb(),n=Date.now();
+  const list=S.items.filter(i=>!i.done&&i.remindAt&&remAt(i)>n-36e5).map(i=>({id:i.id,at:remAt(i),text:i.text}));if(extra)list.push(extra);
+  await new Promise((ok,no)=>{const tx=db.transaction("rem","readwrite"),st=tx.objectStore("rem"),g=st.getAll();
+    g.onsuccess=()=>{const old=new Map(g.result.map(x=>[x.id,x]));st.clear();const tt=old.get("~test");if(tt&&!extra&&tt.at>n-6e4)st.put(tt);for(const x of list){const o=old.get(x.id);if(o&&o.at===x.at&&o.shown)x.shown=true;st.put(x)}st.put({id:"~lang",at:0,text:S.settings.lang,shown:true})};
+    tx.oncomplete=ok;tx.onerror=()=>no(tx.error)});
+  db.close();return [...new Set(list.filter(x=>x!==extra).map(x=>x.at))].sort((a,b)=>a-b).slice(0,200);
+}
+async function pushCall(path,body){const r=await fetch(PUSH_URL+path,{method:"POST",keepalive:true,headers:{"content-type":"application/json"},body:JSON.stringify({endpoint:pushSub.endpoint,...body})});const j=await r.json();if(!r.ok||!j.ok)throw new Error("push "+r.status);return j}
+function pushSync(){clearTimeout(pushT);if(pushSub)pushT=setTimeout(()=>pushSyncNow(),700)}
+async function pushSyncNow(force){
+  if(!pushSub)return;
+  try{const times=await remStore();const k=JSON.stringify(times);if(k!==pushSent||force){await pushCall("/sync",{times});pushSent=k}pushOn=true}
+  catch(e){pushOn=false;clearTimeout(pushT);pushT=setTimeout(()=>pushSyncNow(true),60000)}
+}
+async function pushStart(){ /* on every launch: quietly reconnect if it was switched on before */
+  if(!pushCan())return;
+  try{const h=await (await fetch(PUSH_URL+"/health")).json();pushKey=h.key}catch(e){}
+  try{const r=await navigator.serviceWorker.ready;swReg=r;pushSub=await r.pushManager.getSubscription();
+    if(Notification.permission==="granted"&&S.settings.pushOff!==true&&!pushSub&&pushKey)await pushSubscribe();
+    if(pushSub)await pushSyncNow(true)}catch(e){}
+  render();
+}
+async function pushSubscribe(){const r=swReg||await navigator.serviceWorker.ready;const b=atob(pushKey.replace(/-/g,"+").replace(/_/g,"/"));
+  pushSub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(b,c=>c.charCodeAt(0))})}
+async function pushEnable(){
+  let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
+  if(p!=="granted"){showReply(LL("Сповіщення заборонено. Дозвольте їх для «Затишку» в налаштуваннях телефона і спробуйте ще раз.","Notifications are blocked. Allow them for Zatyshok in your phone settings and try again."),true);return false}
+  try{if(!pushKey)pushKey=(await (await fetch(PUSH_URL+"/health")).json()).key;if(!pushSub)await pushSubscribe();S.settings.pushOff=false;save();await pushSyncNow(true);if(!pushOn)throw 0;
+    await pushTest();render();return true}
+  catch(e){render();showReply(LL("Не вдалося ввімкнути сповіщення. Перевірте інтернет і спробуйте ще раз.","Couldn’t switch notifications on. Check your internet and try again."),true);return false}
+}
+async function pushTest(){await remStore({id:"~test",at:Date.now(),text:LL("Сповіщення працюють ✓","Notifications work ✓")});await pushCall("/test",{})}
+function pushCard(){
+  if(IS_NL||!pushKey||pushOn||S.settings.pushHide===todayStr())return"";
+  const x=`<button class="btn" type="button" data-act="pushhide">${esc(LL("Пізніше","Later"))}</button>`;
+  if(IOS&&!HOMESCREEN)return`<div class="card">🔔 <b>${esc(LL("Щоб iPhone нагадував","To get reminders on iPhone"))}</b><div>${esc(LL("У Safari натисніть «Поділитися» → «На екран “Додому”» і відкривайте «Затишок» через новий значок. Там з’явиться кнопка «Увімкнути сповіщення». Новий значок відкриє порожній список, тож спершу збережіть копію: ⚙ → «Зберегти копію», а там натисніть «Відновити з копії».","In Safari tap Share → “Add to Home Screen”, then open Zatyshok from the new icon. The “Turn on notifications” button appears there. The new icon opens an empty list, so first use ⚙ → “Save backup” and then “Restore backup” there."))}</div><div class="row">${x}</div></div>`;
+  if(!pushCan())return IOS?`<div class="card">🔔 ${esc(LL("Для сповіщень потрібна iOS 16.4 або новіша. Оновіть iPhone, і тут з’явиться кнопка.","Notifications need iOS 16.4 or later. Update your iPhone and a button will appear here."))}<div class="row">${x}</div></div>`:"";
+  return`<div class="card">🔔 <b>${esc(LL("Нагадувати, коли «Затишок» закритий?","Remind you when Zatyshok is closed?"))}</b><div class="row"><button class="btn gold" type="button" data-act="pushon">${esc(LL("Увімкнути сповіщення","Turn on notifications"))}</button>${x}</div></div>`;
+}
+/* ---------- calendar: the phone itself rings even when Zatyshok is closed ---------- */
+const UA=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ANDROID=/Android/.test(UA);
+const HOMESCREEN=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const IOS_SAFARI=IOS&&!HOMESCREEN&&!/CriOS|FxiOS|EdgiOS|OPT\/|GSA\/|Instagram|FBA[NV]|Telegram/.test(UA);
+const utc=d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+function icsFor(it){
+  const e=x=>String(x).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
+  const fold=l=>{const enc=new TextEncoder();let out="",n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){out+="\r\n ";n=1}out+=c;n+=b}return out};
+  const a=new Date(it.remindAt),z=new Date(a.getTime()+15*60000),lead=S.settings.remindLead||0;
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Zatyshok//UK","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+it.id+"-"+a.getTime()+"@zatyshok","DTSTAMP:"+utc(new Date()),"DTSTART:"+utc(a),"DTEND:"+utc(z),"SUMMARY:"+e(it.text),
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+e(it.text),lead?"TRIGGER:-PT"+lead+"M":"TRIGGER:PT0S","END:VALARM","END:VEVENT","END:VCALENDAR",""].map(fold).join("\r\n");
+}
+const googleUrl=it=>{const a=new Date(it.remindAt);return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(it.text)+"&dates="+utc(a)+"/"+utc(new Date(a.getTime()+15*60000))};
+async function toPhoneCal(it){
+  const ics=icsFor(it),data="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);
+  if(IS_NL){try{const p=(await Neutralino.os.getPath("temp")).replace(/[\\/]+$/,"")+"/zatyshok-"+it.id+".ics";await Neutralino.filesystem.writeFile(p,ics);await Neutralino.os.open(p)}catch(e){showReply(e.message||String(e),true)}return}
+  if(IOS){
+    /* From a Home Screen icon iOS cannot open calendar files, so hand over to Safari. The task stays after #, it is never sent to a server. */
+    if(IOS_SAFARI)location.href=data;
+    else location.href="x-safari-"+new URL("cal.html",location.href).href.split("#")[0]+"#"+encodeURIComponent(JSON.stringify({ics,text:it.text,when:fmtRem(it.remindAt),lang:S.settings.lang}));
+    return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="zatyshok.ics";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);
+}
+let calQ=[];
+function offerCal(list,force){
+  list=list.filter(i=>i&&!i.done&&i.remindAt&&new Date(i.remindAt)>new Date()&&i.cal!==i.remindAt);
+  if(!list.length||(!force&&S.settings.calAsk===false))return;
+  calQ.push(...list.filter(i=>!calQ.includes(i.id)).map(i=>i.id));if($("calP").hidden)nextCal();
+}
+function nextCal(){
+  const P=$("calP");let it=null;while(calQ.length&&!it)it=S.items.find(i=>i.id===calQ[0]&&i.remindAt)||(calQ.shift(),null);
+  if(!it){P.hidden=true;return}
+  const own=IOS?LL("У календар iPhone","To iPhone Calendar"):ANDROID?LL("Інший календар (файл)","Another calendar (file)"):LL("Файл для календаря","Calendar file");
+  const g=LL("У Google Календар","To Google Calendar");
+  const btn=(k,label,main)=>`<button type="button" class="wide ${main?"main":""}" data-c="${k}">📅 ${esc(label)}</button>`;
+  P.innerHTML=`<div class="box"><h2>${esc(LL("Додати нагадування в календар?","Add this reminder to your calendar?"))}</h2>
+   <p class="what"><b>${esc(fmtRem(it.remindAt))}</b><br>${esc(it.text)}</p>
+   <p>${esc(LL("Календар нагадає, навіть коли «Затишок» закритий. Відкриється готова подія, її треба зберегти.","The calendar reminds you even when Zatyshok is closed. A ready event opens; you need to save it."))}${IOS?"":" "+esc(LL("У Google Календарі перевірте час сповіщення: він може нагадати заздалегідь.","In Google Calendar check the notification time: it may remind you in advance."))}${it.cal?" "+esc(LL("Час змінився, тож стару подію видаліть у календарі.","The time has changed, so delete the old event in your calendar.")):""}</p>
+   ${IOS?btn("own",own,true)+btn("g",g):btn("g",g,true)+btn("own",own)}
+   <button type="button" class="wide" data-c="no">${esc(LL("Не треба","No, thanks"))}</button>
+   <label class="never"><input type="checkbox" id="calNo" ${S.settings.calAsk===false?"checked":""}> ${esc(LL("Більше не питати","Don’t ask again"))}</label></div>`;
+  P.hidden=false;
+  P.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.c;S.settings.calAsk=!$("calNo").checked;
+    if(k!=="no")it.cal=it.remindAt;calQ.shift();saveNow();render();
+    if(k==="g")openExt(googleUrl(it));else if(k==="own")toPhoneCal(it);
+    nextCal()});
+}
+function remindersSet(list){list=list.filter(i=>i.remindAt);if(list.length){if(pushCan()&&pushKey&&!pushOn&&Notification.permission==="default")pushEnable();else askNotify();offerCal(list)}}
 async function checkReminders(){
   let ch=false;
   const lead=(S.settings.remindLead||0)*60000;
-  for(const it of S.items){if(it.done||!it.remindAt||it.notified)continue;if(new Date(it.remindAt).getTime()-lead<=Date.now()){it.notified=true;it.today=todayStr();ch=true;
-    toast(t("remindTitle"),it.text);
-    if(S.settings.voiceRemind!==false)speak(t("remindTitle")+". "+it.text);
-    try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
-    if(!IS_NL){try{if(window.Notification&&Notification.permission==="granted")new Notification("🔔 "+t("remindTitle"),{body:it.text,icon:"../icon.png"})}catch(e){}}
-    if(IS_NL){try{await Neutralino.os.showNotification(t("remindTitle"),it.text)}catch(e){}try{await Neutralino.window.show()}catch(e){}}}}
+  const due=S.items.filter(it=>!it.done&&it.remindAt&&!it.notified&&new Date(it.remindAt).getTime()-lead<=Date.now());
+  if(due.length){ch=true;due.forEach(it=>{it.notified=true;it.today=todayStr()});
+    /* several at once are shown and spoken together, so none replaces another */
+    toast(t("remindTitle"),due.map(i=>(due.length>1?"• ":"")+i.text).join("\n"),true);
+    const rang=chime();
+    if(S.settings.voiceRemind!==false)setTimeout(()=>speak(t("remindTitle")+". "+due.map(i=>i.text).join(". ")),rang?2600:0);
+    try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+    if(!pushOn)for(const it of due)await sysNotify(t("remindTitle"),it.text,it.id);
+    if(IS_NL){try{await Neutralino.window.show()}catch(e){}}}
   const st=S.settings,T0=todayStr(),hm=new Date().toTimeString().slice(0,5);
   if(st.morning&&hm>=st.morning&&st.lastMorning!==T0){st.lastMorning=T0;ch=true;const td=S.items.filter(i=>isToday(i)&&!i.done);
     const txt=td.length?td.slice(0,4).map(i=>"• "+i.text).join("\n"):t("emptyToday");toast(t("morningT"),txt);if(IS_NL){try{await Neutralino.os.showNotification(t("morningT"),txt)}catch(e){}}}
@@ -918,6 +1092,14 @@ function openSettings(){
    <label class="f"><input class="i" id="ar" value="${esc(S.areas.join(", "))}"><span class="note">${esc(t("areasHelp"))}</span></label>
    <h3>${esc(t("rxSec"))}</h3>
    <div class="seg" style="flex-wrap:wrap">${["cute","sport","nature","calm","off"].map(k=>`<button type="button" data-rx="${k}" aria-pressed="${(st.reactions||"cute")===k}">${k==="off"?"":PACKS[k].slice(0,3).join("")+" "}${esc(t("rxNames")[k])}</button>`).join("")}</div>
+   <h3>${esc(LL("Розмір шрифту","Text size"))}</h3>
+   <div id="szS" style="max-width:290px"></div>
+   <h3>${esc(t("reminders"))}</h3>
+   <p class="note" style="margin:0 0 8px">${esc(IS_NL?LL("Звук і сповіщення працюють, поки «Затишок» запущений. Щоб не пропустити справу, додавайте її в календар.","Sound and notifications work while Zatyshok is running. Add tasks to your calendar so you don’t miss them."):LL("Коли «Затишок» закритий, нагадують сповіщення телефона: їх треба один раз увімкнути. Для важливого додавайте справу ще й у календар.","When Zatyshok is closed, phone notifications remind you: switch them on once. For important tasks also use your calendar."))}</p>
+   <label class="switch"><input type="checkbox" id="ca" ${st.calAsk!==false?"checked":""}> 📅 ${esc(LL("Питати, чи додати в календар","Ask about adding to calendar"))}</label>
+   ${pushCan()&&pushKey?`<label class="switch"><input type="checkbox" id="pu" ${pushOn?"checked":""}> 🔔 ${esc(LL("Сповіщення, коли «Затишок» закритий","Notifications when Zatyshok is closed"))}</label>`:""}
+   <div class="row" style="margin-bottom:8px"><button class="btn" type="button" id="nt">🔔 ${esc(LL("Перевірити сповіщення","Test the reminder"))}</button></div>
+   <p class="note" id="ntM" style="margin:0 0 8px"></p>
    <h3>${esc(t("appSec"))}</h3>
    <div class="seg"><button type="button" data-l="uk" aria-pressed="${st.lang==="uk"}">Українська</button><button type="button" data-l="en" aria-pressed="${st.lang==="en"}">English</button></div>
    ${IS_NL&&NL_OS==="Windows"?`<label class="switch"><input type="checkbox" id="au" ${st.autostart?"checked":""}> ${esc(t("autostart"))}</label>`:""}
@@ -930,6 +1112,10 @@ function openSettings(){
   </div>`;
   const re=()=>{save();applyTheme();openSettings();render()};
   $("sBack").onclick=()=>{P.hidden=true;render()};
+  sizeRow($("szS"));$("ca").onchange=e=>{st.calAsk=e.target.checked;save()};
+  if($("pu"))$("pu").onchange=async e=>{if(e.target.checked){e.target.checked=await pushEnable()}else{st.pushOff=true;save();try{await pushCall("/off",{})}catch(x){}try{await pushSub.unsubscribe()}catch(x){}pushSub=null;pushOn=false;pushSent=""}};
+  $("nt").onclick=async()=>{unlockSound();try{await AC.resume()}catch(e){}const ok=chime();const p=IS_NL?"granted":await askNotify();if(pushOn){try{await pushTest()}catch(e){}}else await sysNotify(t("remindTitle"),LL("Це перевірка","This is a test"),"~test");
+    $("ntM").textContent=(ok?LL("Звук увімкнено. Якщо не чути, перевірте гучність і беззвучний режим. ","Sound is on. If you can’t hear it, check the volume and silent mode. "):LL("Браузер не дав увімкнути звук. ","The browser blocked sound. "))+(p==="granted"?LL("Сповіщення дозволено.","Notifications are allowed."):p==="denied"?LL("Сповіщення заборонено: дозвольте їх у налаштуваннях телефона.","Notifications are blocked: allow them in your phone settings."):LL("Цей браузер не показує сповіщень. На iPhone додайте «Затишок» на екран «Додому» і відкрийте через значок.","This browser can’t show notifications. On iPhone, add Zatyshok to the Home Screen and open it from there."))};
   P.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{st.provider=b.dataset.p;re()});
   if($("cw"))$("cw").oninput=e=>{st.codeWord=e.target.value.trim();save()};
   P.querySelectorAll("[data-rx]").forEach(b=>b.onclick=()=>{st.reactions=b.dataset.rx;re();if(pack())celebrate(b,pack()[0],false)});
@@ -1024,7 +1210,7 @@ function wizSize(on){if(!IS_NL)return;const dpr=window.devicePixelRatio||1;
   if(on){Neutralino.window.setSize({width:Math.round(480*dpr),height:Math.round(720*dpr)}).catch(()=>{})}else{lastW=null;applyWindow()}}
 function startWizard(){
   const Z=$("wiz");Z.hidden=false;WS.step=0;
-  Z.innerHTML=`<div class="head"><div id="dragbar3" style="flex:1;display:flex;align-items:center;gap:10px"><span class="me" style="width:34px;height:34px;font-size:16px">✦</span><div class="titles"><b style="font-size:14px">${esc(S.settings.lang==="en"?"SETUP":"НАЛАШТУВАННЯ")}</b></div></div><div class="tools"><button class="ic" id="wzMin" type="button">—</button></div></div>
+  Z.innerHTML=`<div class="head"><div id="dragbar3" style="flex:1;display:flex;align-items:center;gap:10px"><span class="me" style="width:34px;height:34px;font-size:calc(16px*var(--fs))">✦</span><div class="titles"><b style="font-size:calc(14px*var(--fs))">${esc(S.settings.lang==="en"?"SETUP":"НАЛАШТУВАННЯ")}</b></div></div><div class="tools"><button class="ic" id="wzMin" type="button">—</button></div></div>
    <div class="prog"><i id="wzP" style="width:0"></i></div><div class="msgs" id="wzM"></div><div class="ctl" id="wzC"></div>`;
   $("wzMin").onclick=()=>{if(IS_NL)Neutralino.window.minimize()};
   if(IS_NL){try{Neutralino.window.setDraggableRegion("dragbar3")}catch(e){}}
@@ -1108,7 +1294,7 @@ function wStep3(){prog(3);bubble(w("designAsk"));
   ctl(`<div class="chips">${Object.entries(THEMES).map(([k,th])=>`<button class="cp" data-t="${k}" aria-pressed="${S.settings.themeId===k}">${sw(th)}${esc(th.name[L])}</button>`).join("")}</div>
    ${aiReady()?`<div class="row"><input class="i" id="wMood" placeholder="${esc(w("moodPh"))}" style="flex:1"><button class="cp" id="wMk">${esc(w("pick"))}</button></div>`:""}
    <span class="note">${esc(w("fontAsk"))}</span>
-   <div class="chips"><button class="cp" data-f="elegant" style="font-family:${FONTS.elegant}" aria-pressed="${S.settings.font==="elegant"}">${esc(w("fElegant"))}</button><button class="cp" data-f="modern" style="font-family:${FONTS.modern};font-weight:700" aria-pressed="${S.settings.font==="modern"}">${esc(w("fModern"))}</button><button class="cp" data-f="hand" style="font-family:${FONTS.hand};font-size:15px" aria-pressed="${S.settings.font==="hand"}">${esc(w("fHand"))}</button>
+   <div class="chips"><button class="cp" data-f="elegant" style="font-family:${FONTS.elegant}" aria-pressed="${S.settings.font==="elegant"}">${esc(w("fElegant"))}</button><button class="cp" data-f="modern" style="font-family:${FONTS.modern};font-weight:700" aria-pressed="${S.settings.font==="modern"}">${esc(w("fModern"))}</button><button class="cp" data-f="hand" style="font-family:${FONTS.hand};font-size:calc(15px*var(--fs))" aria-pressed="${S.settings.font==="hand"}">${esc(w("fHand"))}</button>
    <button class="cp" data-c="soft" aria-pressed="${S.settings.corners!=="sharp"}">${esc(w("cSoft"))}</button><button class="cp" data-c="sharp" aria-pressed="${S.settings.corners==="sharp"}">${esc(w("cSharp"))}</button></div>
    <div class="row"><button class="cp main" id="wGo">${esc(w("next"))}</button><span class="note" id="wE"></span></div>`);
   const C=$("wzC");
@@ -1285,7 +1471,8 @@ async function singleInstance(){
     setInterval(async()=>{try{const z=await Neutralino.window.getSize();const dpr=window.devicePixelRatio||1;const k=S.settings.expanded?"e":"c";const w=Math.round(z.width/dpr),h=Math.round(z.height/dpr);const o=(S.settings.sizes||{})[k]||(S.settings.expanded?SIZE.expanded:SIZE.compact);if(lastW&&(Math.abs(w-o.width)>4||Math.abs(h-o.height)>4)){S.settings.sizes=S.settings.sizes||{};S.settings.sizes[k]={width:w,height:h};lastW=z.width;save()}}catch(e){}},2500);
     setInterval(async()=>{try{const p=await Neutralino.window.getPosition();const o=S.settings.pos||{};if(p&&(p.x!==o.x||p.y!==o.y)){S.settings.pos={x:p.x,y:p.y};save()}}catch(e){}},3000);
   }
-  checkReminders();setInterval(checkReminders,20000);setInterval(pollShared,1500);
+  pushStart();
+  checkReminders();setInterval(checkReminders,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkReminders();else{if(dirty)saveNow();if(pushSub)pushSyncNow()}});setInterval(pollShared,1500);
   let day=todayStr();setInterval(()=>{if(todayStr()!==day){day=todayStr();if(carryOver())save();render()}},60000);
 })();
 </script>

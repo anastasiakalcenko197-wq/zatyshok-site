@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Затишок — у календар</title>
+<style>
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#1E1816;color:#EAE0D0;font:20px/1.45 system-ui,sans-serif}
+main{padding:24px;max-width:420px;box-sizing:border-box;width:100%}
+.w{border:1px solid #352B27;background:#171211;border-radius:14px;padding:14px;overflow-wrap:anywhere}.w b{color:#D1B47E}
+a{display:block;text-align:center;background:#7A2A3A;border:1px solid #B49A6C;border-radius:14px;padding:16px;margin:18px 0;color:#FBF7F2;text-decoration:none;font-weight:700}
+p{color:#B9AB9A;font-size:17px}
+</style></head><body><main><div class="w"><b id="d"></b><br><span id="t"></span></div><a id="a"></a><p id="n"></p></main>
+<script>
+/* The task arrives after # and never leaves the phone. */
+let j=null;try{j=JSON.parse(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+const en=j&&j.lang==="en",$=i=>document.getElementById(i);
+if(j&&typeof j.ics==="string"&&j.ics.startsWith("BEGIN:VCALENDAR")){
+  document.documentElement.lang=en?"en":"uk";
+  $("d").textContent=j.when||"";$("t").textContent=j.text||"";
+  $("a").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(j.ics);
+  $("a").textContent=en?"Add to Calendar":"Додати в календар";
+  $("n").textContent=en?"Tap the button, then “Add”. After that you can return to Zatyshok.":"Натисніть кнопку, потім «Додати». Після цього можна повертатися в «Затишок».";
+}else{document.querySelector(".w").hidden=true;$("a").href="./";$("a").textContent="Відкрити «Затишок»"}
+</script></body></html>
